@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Presente Cadu Guedes</title>
+
+<style>
+
+/* ===== RESET ===== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#000;
+    color:white;
+    overflow-x:hidden;
+    position:relative;
+}
+
+/* ===== FUNDO ===== */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.82), rgba(0,0,0,0.92)),
+    url("image(95).png") center center / cover no-repeat;
+
+    animation:fundoZoom 18s ease-in-out infinite alternate;
+
+    z-index:-3;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+
+    background:
+    radial-gradient(circle at center,
+    rgba(255,0,0,0.18),
+    transparent 60%);
+
+    animation:brilho 6s ease-in-out infinite;
+
+    z-index:-2;
+}
+
+@keyframes fundoZoom{
+
+    0%{
+        transform:scale(1);
+    }
+
+    100%{
+        transform:scale(1.08);
+    }
+
+}
+
+@keyframes brilho{
+
+    0%{
+        opacity:0.4;
+    }
+
+    50%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:0.4;
+    }
+
+}
+
+/* ===== PARTICULAS ===== */
+
+.particles{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    top:0;
+    left:0;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.particles span{
+    position:absolute;
+    bottom:-150px;
+
+    width:20px;
+    height:20px;
+
+    border-radius:50%;
+
+    background:rgba(255,0,0,0.35);
+
+    box-shadow:0 0 20px rgba(255,0,0,0.8);
+
+    animation:particulas 15s linear infinite;
+}
+
+.particles span:nth-child(1){
+    left:10%;
+    width:40px;
+    height:40px;
+    animation-duration:18s;
+}
+
+.particles span:nth-child(2){
+    left:25%;
+    animation-duration:12s;
+}
+
+.particles span:nth-child(3){
+    left:40%;
+    width:30px;
+    height:30px;
+    animation-duration:20s;
+}
+
+.particles span:nth-child(4){
+    left:60%;
+    animation-duration:15s;
+}
+
+.particles span:nth-child(5){
+    left:75%;
+    width:35px;
+    height:35px;
+    animation-duration:22s;
+}
+
+.particles span:nth-child(6){
+    left:90%;
+    animation-duration:17s;
+}
+
+@keyframes particulas{
+
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+
+    10%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-1200px) rotate(720deg);
+        opacity:0;
+    }
+
+}
+
+/* ===== HERO ===== */
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    gap:80px;
+
+    padding:40px 8%;
+
+}
+
+/* ===== FOTO PRINCIPAL ===== */
+
+.foto{
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+}
+
+.foto img{
+
+    width:380px;
+    height:380px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:6px solid #ff0000;
+
+    box-shadow:
+    0 0 20px rgba(255,0,0,0.8),
+    0 0 60px rgba(255,0,0,0.5),
+    0 0 120px rgba(255,0,0,0.3);
+
+    animation:pulse 4s ease-in-out infinite;
+
+    max-width:100%;
+
+}
+
+@keyframes pulse{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.03);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
+
+/* ===== TEXTO ===== */
+
+.texto{
+
+    max-width:700px;
+    width:100%;
+
+}
+
+.texto h1{
+
+    font-size:clamp(42px, 8vw, 100px);
+
+    line-height:1.1;
+
+    color:#ff0000;
+
+    font-weight:900;
+
+    text-transform:uppercase;
+
+    margin-bottom:30px;
+
+    text-shadow:
+    0 0 20px rgba(255,0,0,0.5),
+    0 0 50px rgba(255,0,0,0.3);
+
+}
+
+.linha{
+
+    width:140px;
+    height:6px;
+
+    background:#ff0000;
+
+    border-radius:20px;
+
+    margin-bottom:35px;
+
+}
+
+.texto p{
+
+    font-size:clamp(16px, 2vw, 26px);
+
+    line-height:1.7;
+
+    color:#e5e5e5;
+
+}
+
+/* ===== DIGITANDO ===== */
+
+.digitando{
+
+    margin-top:30px;
+
+    font-size:28px;
+
+    color:white;
+
+    border-right:3px solid red;
+
+    width:fit-content;
+
+    white-space:nowrap;
+
+    overflow:hidden;
+
+    animation:
+    digitando 4s steps(30),
+    cursor .6s infinite;
+
+}
+
+@keyframes digitando{
+
+    from{
+        width:0;
+    }
+
+    to{
+        width:100%;
+    }
+
+}
+
+@keyframes cursor{
+
+    50%{
+        border-color:transparent;
+    }
+
+}
+
+/* ===== PLAYER ===== */
+
+.player-musica{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin-top:20px;
+
+}
+
+.player-musica audio{
+
+    width:420px;
+
+    max-width:90%;
+
+    border-radius:50px;
+
+    box-shadow:
+    0 0 25px rgba(255,0,0,0.5);
+
+}
+
+/* ===== GALERIA ===== */
+
+.memorias{
+
+    width:100%;
+
+    padding:80px 20px;
+
+    text-align:center;
+
+}
+
+.memorias h2{
+
+    font-size:50px;
+
+    color:#ff0000;
+
+    margin-bottom:50px;
+
+    text-shadow:
+    0 0 20px rgba(255,0,0,0.6);
+
+}
+
+.galeria{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:40px;
+
+    flex-wrap:wrap;
+
+}
+
+.foto-mini img{
+
+    width:220px;
+    height:220px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:5px solid #ff0000;
+
+    box-shadow:
+    0 0 20px rgba(255,0,0,0.8),
+    0 0 60px rgba(255,0,0,0.4);
+
+    transition:0.5s;
+
+    animation:pulseMini 4s ease-in-out infinite;
+
+}
+
+.foto-mini img:hover{
+
+    transform:scale(1.08);
+
+}
+
+@keyframes pulseMini{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.04);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
+
+/* ===== FINAL ===== */
+
+.final{
+
+    padding:100px 20px;
+
+    text-align:center;
+
+}
+
+.final h2{
+
+    font-size:50px;
+
+    color:#ff0000;
+
+    margin-bottom:20px;
+
+}
+
+.final p{
+
+    font-size:22px;
+
+    color:#ddd;
+
+}
+
+/* ===== RESPONSIVO ===== */
+
+@media(max-width:1000px){
+
+    .hero{
+
+        flex-direction:column;
+
+        text-align:center;
+
+        gap:50px;
+
+        padding:80px 20px;
+
+    }
+
+    .linha{
+
+        margin:0 auto 35px auto;
+
+    }
+
+    .digitando{
+
+        margin:auto;
+        margin-top:30px;
+
+    }
+
+    .foto img{
+
+        width:300px;
+        height:300px;
+
+    }
+
+}
+
+@media(max-width:600px){
+
+    .hero{
+
+        padding:60px 15px;
+
+        gap:35px;
+
+    }
+
+    .foto img{
+
+        width:220px;
+        height:220px;
+
+    }
+
+    .texto h1{
+
+        font-size:42px;
+
+    }
+
+    .linha{
+
+        width:90px;
+        height:4px;
+
+        margin:0 auto 25px auto;
+
+    }
+
+    .texto p{
+
+        font-size:16px;
+
+    }
+
+    .foto-mini img{
+
+        width:150px;
+        height:150px;
+
+    }
+
+    .memorias h2,
+    .final h2{
+
+        font-size:34px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- PARTICULAS -->
+
+<div class="particles">
+
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<!-- FOTO PRINCIPAL -->
+
+<div class="foto">
+
+<img src="SUA-FOTO.jpg" alt="Cadu">
+
+</div>
+
+<!-- TEXTO -->
+
+<div class="texto">
+
+<h1>
+PARABÉNS<br>
+CADU GUEDES
+</h1>
+
+<div class="linha"></div>
+
+<p>
+Hoje é o seu dia irmão.
+Que sua vida seja cheia de felicidade, conquistas e momentos inesquecíveis.
+Você merece o melhor do mundo.
+</p>
+
+<h2 class="digitando">
+Você é gigante irmão.
+</h2>
+
+</div>
+
+</section>
+
+<!-- PLAYER MUSICA -->
+
+<div class="player-musica">
+
+<audio controls autoplay>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<!-- GALERIA -->
+
+<section class="memorias">
+
+<h2>TMJ SEMPRE GUEDES GUDES</h2>
+
+<div class="galeria">
+
+    <div class="foto-mini">
+        <img src="foto1.jpg" alt="">
+    </div>
+
+    <div class="foto-mini">
+        <img src="foto2.jpg" alt="">
+    </div>
+
+    <div class="foto-mini">
+        <img src="foto3.jpg" alt="">
+    </div>
+
+    <div class="foto-mini">
+        <img src="foto4.jpg" alt="">
+    </div>
+
+    <div class="foto-mini">
+        <img src="foto5.jpg" alt="">
+    </div>
+
+    <div class="foto-mini">
+        <img src="foto6.jpg" alt="">
+    </div>
+
+</div>
+
+</section>
+
+<!-- FINAL -->
+
+<section class="final">
+
+<h2>
+Você merece o mundo Pitucho 
+</h2>
+
+<p>
+Nunca deixe de acreditar nos seus sonhos.
+</p>
+
+</section>
+
+</body>
+</html>
